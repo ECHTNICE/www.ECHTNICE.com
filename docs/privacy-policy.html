@@ -1,291 +1,457 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de" class="scroll-smooth">
 <head>
-<title>ECHTNICE - Just Games!</title>
-<meta charset="utf-8" />
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1, shrink-to-fit=no"
-/>
-<link
-rel="stylesheet"
-href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css"
-integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb"
-crossorigin="anonymous"
-/>
-<link
-href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&amp;subset=cyrillic"
-rel="stylesheet"
-/>
-<link
-href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-rel="stylesheet"
-/>
-<link rel="stylesheet" href="style.css" />
-<link rel="apple-touch-icon" sizes="57x57" href="/img/favicon/apple-icon-57x57.png">
-<link rel="apple-touch-icon" sizes="60x60" href="/img/favicon/apple-icon-60x60.png">
-<link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-icon-76x76.png">
-<link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-icon-114x114.png">
-<link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-icon-120x120.png">
-<link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-icon-144x144.png">
-<link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-icon-152x152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-icon-180x180.png">
-<link rel="icon" type="image/png" sizes="192x192"  href="/img/favicon/android-icon-192x192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
-<link rel="manifest" href="/img/favicon/manifest.json">
-<meta name="msapplication-TileColor" content="#2164a0">
-<meta name="msapplication-TileImage" content="/img/favicon/ms-icon-144x144.png">
-<meta name="theme-color" content="#2164a0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ECHTNICE STUDIO — Product-First AI Studio</title>
+<meta name="description" content="ECHTNICE STUDIO entwickelt Software, Games, Musik, Content und digitale Produkte – mit KI als Werkzeug und dem Produkt im Fokus." />
+<!-- Fonts via CDN -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+<link rel="manifest" href="img/site.webmanifest">
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+display: ['Space Grotesk', 'sans-serif'],
+},
+colors: {
+bg: '#0A0A0A',
+surface: '#121212',
+surfaceHover: '#1A1A1A',
+border: '#242424',
+accent: '#E11D48', // Dezentes Karmesinrot als Kontrastpunkt
+}
+}
+}
+}
+</script>
+<!-- Lucide Icons via CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+body {
+background-color: #0A0A0A;
+color: #F4F4F5;
+overflow-x: hidden;
+}
+.grid-pattern {
+background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size: 48px 48px;
+}
+</style>
 </head>
-<body id="home">
-<div id="header">
-<div class="container">
-<nav class="navbar navbar-expand-lg navbar-dark">
-<a class="navbar-brand" href="#" style="display: none;">
-ECHTNICE
-<img src="img/logo.png" alt="ECHTNICE LOGO" class="img-fluid navbar-logo" style="height:64px;" />
+<body class="antialiased selection:bg-accent selection:text-white">
+<!-- Navigation -->
+<header class="fixed top-0 inset-x-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border/60">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<!-- Brand / Logo SVG -->
+<a href="#" class="flex items-center gap-3 group">
+<img src="img/logo_64x64_white_transparent.png" class="w-9 h-9 text-white transition-transform duration-300 group-hover:scale-105"></img>
+<div class="leading-none">
+<span class="font-display font-bold text-lg tracking-[0.14em] block text-white">ECHTNICE</span>
+<span class="text-[10px] tracking-[0.32em] text-zinc-400 uppercase block mt-0.5">Studio</span>
+</div>
 </a>
-<button
-class="navbar-toggler"
-type="button"
-data-toggle="collapse"
-data-target="#navbarSupportedContent"
-aria-controls="navbarSupportedContent"
-aria-expanded="false"
-aria-label="Toggle navigation"
->
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="navbarSupportedContent">
-<ul class="navbar-nav ml-auto">
-<li class="nav-item">
-<a class="nav-link" href="/#home">Home</a>
-</li>
-<li class="nav-item">
-<a class="nav-link" href="/#games">Games</a>
-</li>
-<li class="nav-item">
-<a class="nav-link" href="/#team">Team</a>
-</li>
-</ul>
-</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+<a href="index.html#fokus" class="hover:text-white transition-colors">Fokus</a>
+<a href="index.html#stack" class="hover:text-white transition-colors">KI-Stack</a>
+<a href="index.html#philosophie" class="hover:text-white transition-colors">Ansatz</a>
+<a href="index.html#kontakt" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
+Projekt starten
+</a>
 </nav>
+<!-- Mobile Menu Button -->
+<button id="menu-btn" class="md:hidden p-2 text-zinc-300 hover:text-white" aria-label="Menü öffnen">
+<i data-lucide="menu" class="w-6 h-6"></i>
+</button>
 </div>
+<!-- Mobile Nav Drawer -->
+<div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-border px-6 py-6 space-y-4">
+<a href="#fokus" class="block text-base text-zinc-300 hover:text-white mobile-link">Fokus</a>
+<a href="#stack" class="block text-base text-zinc-300 hover:text-white mobile-link">KI-Stack</a>
+<a href="#philosophie" class="block text-base text-zinc-300 hover:text-white mobile-link">Ansatz</a>
+<a href="#kontakt" class="inline-block w-full text-center px-5 py-3 rounded-full bg-white text-black font-semibold mobile-link">
+Projekt starten
+</a>
 </div>
-<div class="blc_privacy_policy" id="privacy-policy">
-<div class="container">
-<div class="heading">
-<div class="title">Privacy Policy</div>
+</header>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Jumper | ECHTNICE GmbH</title>
+<meta name="description" content="Privacy Policy for the Jumper app by ECHTNICE GmbH." />
+<!-- Fonts via CDN -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+display: ['Space Grotesk', 'sans-serif'],
+},
+colors: {
+bg: '#0A0A0A',
+surface: '#121212',
+surfaceHover: '#1A1A1A',
+border: '#242424',
+accent: '#E11D48',
+}
+}
+}
+}
+</script>
+<!-- Lucide Icons via CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+body {
+background-color: #0A0A0A;
+color: #F4F4F5;
+overflow-x: hidden;
+}
+.grid-pattern {
+background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size: 48px 48px;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+<!-- Navigation -->
+<header class="fixed top-0 inset-x-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border/60">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<a href="index.html" class="flex items-center gap-3 group">
+<svg class="w-9 h-9 text-white transition-transform duration-300 group-hover:scale-105" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="butt" stroke-linejoin="miter">
+<g transform="translate(120, 120)">
+<path d="M 96 0 A 96 96 0 1 0 77.6 56.4" />
+<line x1="-96" y1="0" x2="-44" y2="0" />
+<line x1="44" y1="0" x2="104" y2="0" />
+<polyline points="-44,54 -44,-52 44,52 44,-54" />
+</g>
+</svg>
+<div class="leading-none">
+<span class="font-display font-bold text-lg tracking-[0.14em] block text-white">ECHTNICE</span>
+<span class="text-[10px] tracking-[0.32em] text-zinc-400 uppercase block mt-0.5">GmbH</span>
 </div>
-<div class="row">
-</div class="col-md-12">
+</a>
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+<a href="#information-collection" class="hover:text-white transition-colors">Collection</a>
+<a href="#log-data" class="hover:text-white transition-colors">Log Data</a>
+<a href="#security" class="hover:text-white transition-colors">Security</a>
+<a href="mailto:info@echtnice.de" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
+Contact
+</a>
+</nav>
+<button id="menu-btn" class="md:hidden p-2 text-zinc-300 hover:text-white" aria-label="Open menu">
+<i data-lucide="menu" class="w-6 h-6"></i>
+</button>
+</div>
+<div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-border px-6 py-6 space-y-4">
+<a href="#information-collection" class="block text-base text-zinc-300 hover:text-white mobile-link">Collection</a>
+<a href="#log-data" class="block text-base text-zinc-300 hover:text-white mobile-link">Log Data</a>
+<a href="#security" class="block text-base text-zinc-300 hover:text-white mobile-link">Security</a>
+<a href="mailto:info@echtnice.de" class="inline-block w-full text-center px-5 py-3 rounded-full bg-white text-black font-semibold mobile-link">
+Contact
+</a>
+</div>
+</header>
+<main>
+<!-- Hero Header -->
+<section class="relative pt-36 pb-16 md:pt-44 md:pb-20 grid-pattern border-b border-border/60">
+<div class="max-w-4xl mx-auto px-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-surface text-xs font-medium text-zinc-300 mb-6">
+<span class="w-2 h-2 rounded-full bg-accent"></span>
+Jumper App · Legal
+</div>
+<h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.05] mb-6">
+Privacy Policy
+</h1>
+<p class="text-zinc-400 text-base md:text-lg leading-relaxed">
+ECHTNICE GmbH built the Jumper app as an Ad Supported app. This SERVICE is provided by ECHTNICE GmbH at no cost and is intended for use as is.
+</p>
+</div>
+</section>
+<!-- Policy Content -->
+<section class="py-16 md:py-24 max-w-4xl mx-auto px-6">
+<div class="space-y-8">
+<!-- Intro Card -->
+<div class="p-8 rounded-2xl bg-surface border border-border space-y-4 text-zinc-300 text-sm md:text-base leading-relaxed">
 <p>
-ECHTNICE GmbH built the Jumper app as an Ad Supported app. This SERVICE is
-provided by ECHTNICE GmbH at no cost and is intended for use as is.
+This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.
 </p>
 <p>
-This page is used to inform visitors regarding our policies with the
-collection, use, and disclosure of Personal Information if anyone decided to
-use our Service.
+If you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.
 </p>
 <p>
-If you choose to use our Service, then you agree to the collection and use of
-information in relation to this policy. The Personal Information that we
-collect is used for providing and improving the Service. We will not use or
-share your information with anyone except as described in this Privacy Policy.
+The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Jumper unless otherwise defined in this Privacy Policy.
 </p>
-<p>
-The terms used in this Privacy Policy have the same meanings as in our Terms
-and Conditions, which is accessible at Jumper unless otherwise defined in this
-Privacy Policy.
+</div>
+<!-- Information Collection and Use -->
+<div id="information-collection" class="p-8 rounded-2xl bg-surface border border-border space-y-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="database" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Information Collection and Use</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information, including but not limited to game behavior. The information that we request will be retained by us and used as described in this privacy policy.
 </p>
-<p><strong>Information Collection and Use</strong></p>
-<p>
-For a better experience, while using our Service, we may require you to
-provide us with certain personally identifiable information, including but not
-limited to game behavior. The information that we request will be retained by
-us and used as described in this privacy policy.
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+The app does use third party services that may collect information used to identify you.
 </p>
-<p>
-The app does use third party services that may collect information used to
-identify you.
-</p>
-<div>
-<p>
+<div class="pt-2">
+<h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400 mb-3">
 Link to privacy policy of third party service providers used by the app
-</p>
-<ul>
-<li>
-<a href="https://www.google.com/policies/privacy/" target="_blank"
->Google Play Services</a
->
-</li>
-<li>
-<a
-href="https://support.google.com/admob/answer/6128543?hl=en"
-target="_blank"
->AdMob</a
->
-</li>
-<li>
-<a href="https://firebase.google.com/policies/analytics" target="_blank"
->Firebase Analytics</a
->
-</li>
-<li>
-<a href="https://www.facebook.com/about/privacy" target="_blank"
->Facebook</a
->
-</li>
-<!----><!----><!----><!----><!----><!----><!---->
-</ul>
+</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-bg border border-border hover:border-zinc-600 text-sm text-zinc-200 transition-colors">
+<span>Google Play Services</span>
+<i data-lucide="external-link" class="w-4 h-4 text-zinc-500"></i>
+</a>
+<a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-bg border border-border hover:border-zinc-600 text-sm text-zinc-200 transition-colors">
+<span>AdMob</span>
+<i data-lucide="external-link" class="w-4 h-4 text-zinc-500"></i>
+</a>
+<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-bg border border-border hover:border-zinc-600 text-sm text-zinc-200 transition-colors">
+<span>Firebase Analytics</span>
+<i data-lucide="external-link" class="w-4 h-4 text-zinc-500"></i>
+</a>
+<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-bg border border-border hover:border-zinc-600 text-sm text-zinc-200 transition-colors">
+<span>Facebook</span>
+<i data-lucide="external-link" class="w-4 h-4 text-zinc-500"></i>
+</a>
 </div>
-<p><strong>Log Data</strong></p>
-<p>
-We want to inform you that whenever you use our Service, in a case of an error
-in the app we collect data and information (through third party products) on
-your phone called Log Data. This Log Data may include information such as your
-device Internet Protocol (“IP”) address, device name, operating system
-version, the configuration of the app when utilizing our Service, the time and
-date of your use of the Service, and other statistics.
+</div>
+</div>
+<!-- Log Data -->
+<div id="log-data" class="p-8 rounded-2xl bg-surface border border-border space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="file-text" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Log Data</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+We want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.
 </p>
-<p><strong>Cookies</strong></p>
-<p>
-Cookies are files with a small amount of data that are commonly used as
-anonymous unique identifiers. These are sent to your browser from the websites
-that you visit and are stored on your device's internal memory.
+</div>
+<!-- Cookies -->
+<div class="p-8 rounded-2xl bg-surface border border-border space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="cookie" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Cookies</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.
 </p>
-<p>
-This Service does not use these “cookies” explicitly. However, the app may use
-third party code and libraries that use “cookies” to collect information and
-improve their services. You have the option to either accept or refuse these
-cookies and know when a cookie is being sent to your device. If you choose to
-refuse our cookies, you may not be able to use some portions of this Service.
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
 </p>
-<p><strong>Service Providers</strong></p>
-<p>
-We may employ third-party companies and individuals due to the following
-reasons:
+</div>
+<!-- Service Providers -->
+<div class="p-8 rounded-2xl bg-surface border border-border space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="users" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Service Providers</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+We may employ third-party companies and individuals due to the following reasons:
 </p>
-<ul>
+<ul class="space-y-2 text-zinc-300 text-sm md:text-base list-disc pl-6">
 <li>To facilitate our Service;</li>
 <li>To provide the Service on our behalf;</li>
 <li>To perform Service-related services; or</li>
 <li>To assist us in analyzing how our Service is used.</li>
 </ul>
-<p>
-We want to inform users of this Service that these third parties have access
-to your Personal Information. The reason is to perform the tasks assigned to
-them on our behalf. However, they are obligated not to disclose or use the
-information for any other purpose.
-</p>
-<p><strong>Security</strong></p>
-<p>
-We value your trust in providing us your Personal Information, thus we are
-striving to use commercially acceptable means of protecting it. But remember
-that no method of transmission over the internet, or method of electronic
-storage is 100% secure and reliable, and we cannot guarantee its absolute
-security.
-</p>
-<p><strong>Links to Other Sites</strong></p>
-<p>
-This Service may contain links to other sites. If you click on a third-party
-link, you will be directed to that site. Note that these external sites are
-not operated by us. Therefore, we strongly advise you to review the Privacy
-Policy of these websites. We have no control over and assume no responsibility
-for the content, privacy policies, or practices of any third-party sites or
-services.
-</p>
-<p><strong>Children’s Privacy</strong></p>
-<p>
-These Services do not address anyone under the age of 13. We do not knowingly
-collect personally identifiable information from children under 13. In the
-case we discover that a child under 13 has provided us with personal
-information, we immediately delete this from our servers. If you are a parent
-or guardian and you are aware that your child has provided us with personal
-information, please contact us so that we will be able to do necessary
-actions.
-</p>
-<p><strong>Changes to This Privacy Policy</strong></p>
-<p>
-We may update our Privacy Policy from time to time. Thus, you are advised to
-review this page periodically for any changes. We will notify you of any
-changes by posting the new Privacy Policy on this page. These changes are
-effective immediately after they are posted on this page.
-</p>
-<p><strong>Contact Us</strong></p>
-<p>
-If you have any questions or suggestions about our Privacy Policy, do not
-hesitate to contact us at info@echtnice.de.
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+We want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
 </p>
 </div>
+<!-- Security -->
+<div id="security" class="p-8 rounded-2xl bg-surface border border-border space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="shield-check" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Security</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
+</p>
+</div>
+<!-- Links to Other Sites -->
+<div class="p-8 rounded-2xl bg-surface border border-border space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="link-2" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Links to Other Sites</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+</p>
+</div>
+<!-- Children's Privacy -->
+<div class="p-8 rounded-2xl bg-surface border border-border space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="baby" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Children’s Privacy</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us so that we will be able to do necessary actions.
+</p>
+</div>
+<!-- Changes to This Privacy Policy -->
+<div class="p-8 rounded-2xl bg-surface border border-border space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white">
+<i data-lucide="refresh-cw" class="w-5 h-5"></i>
+</div>
+<h2 class="font-display text-2xl font-bold text-white">Changes to This Privacy Policy</h2>
+</div>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page. These changes are effective immediately after they are posted on this page.
+</p>
+</div>
+<!-- Contact Us -->
+<div class="p-8 rounded-2xl bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+<div class="space-y-2">
+<h2 class="font-display text-2xl font-bold text-white">Contact Us</h2>
+<p class="text-zinc-300 text-sm md:text-base leading-relaxed">
+If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at <a href="mailto:info@echtnice.de" class="text-white underline underline-offset-4 hover:text-accent transition-colors">info@echtnice.de</a>.
+</p>
+</div>
+<a href="mailto:info@echtnice.de" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors shrink-0">
+<i data-lucide="mail" class="w-4 h-4"></i>
+info@echtnice.de
+</a>
 </div>
 </div>
-<div class="blc_footer">
-<div class="container">
-<div class="row">
-<div class="col-md-12">
-<div class="title">Impressum</div>
-<div class="row">
-<div class="col-md-3">
-<address>
-<strong>ECHTNICE GmbH</strong><br />
-Elverdinckweg 14 <br />
-44309 Dortmund<br />
-</address>
-<address>
-<strong>Geschäftsführer</strong><br>
-Paul Mizel
-</address>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-border bg-bg">
+<div class="max-w-7xl mx-auto px-6 py-12 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
+<div class="flex items-center gap-3">
+<svg class="w-7 h-7 text-white" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="butt" stroke-linejoin="miter">
+<g transform="translate(120, 120)">
+<path d="M 96 0 A 96 96 0 1 0 77.6 56.4" />
+<line x1="-96" y1="0" x2="-44" y2="0" />
+<line x1="44" y1="0" x2="104" y2="0" />
+<polyline points="-44,54 -44,-52 44,52 44,-54" />
+</g>
+</svg>
+<span class="font-display font-bold tracking-[0.14em] text-white">ECHTNICE GmbH</span>
 </div>
-<div class="col-md-4">
-<address>
-<strong>Handelsregistereintrag</strong><br />
-Amtsgericht Dortmund, HRB 29785<br />
-USt-IdNr: DE316519101<br /><br>
-<strong>Inhaltlich Verantw. gem. § 55 II RStV</strong>
-<br/>
-Paul Mizel (Anschrift s.o.)<br />
-E-Mail: info(at)echtnice.de<br />
-</address>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<footer id="footer">
-<div class="copyright">
-&copy; 2018-2021 ECHTNICE GmbH — Made with
-<i class="fa fa-heart red"></i>
-in Dortmund
+<p>&copy; <span id="year"></span> ECHTNICE GmbH · Jumper Privacy Policy</p>
 </div>
 </footer>
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script
-src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-crossorigin="anonymous"
-></script>
-<script
-src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js"
-integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh"
-crossorigin="anonymous"
-></script>
-<script
-src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js"
-integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ"
-crossorigin="anonymous"
-></script>
+<script>
+lucide.createIcons();
+document.getElementById('year').textContent = new Date().getFullYear();
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+document.querySelectorAll('.mobile-link').forEach(link => {
+link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+});
+</script>
+</body>
+</html>
+<!-- Footer -->
+<footer class="border-t border-border bg-bg">
+<div class="max-w-7xl mx-auto px-6 py-16">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-12 border-b border-border/60">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<img src="img/logo_64x64_white_transparent.png" class="w-8 h-8 text-white"></img>
+<span class="font-display font-bold tracking-[0.14em] text-white">ECHTNICE STUDIO</span>
+</div>
+<!-- Social Links Platzhalter -->
+<div class="flex items-center gap-4 text-zinc-400">
+<a href="#" class="p-2 rounded-lg border border-border hover:text-white hover:border-zinc-600 transition-colors" aria-label="YouTube">
+<i data-lucide="youtube" class="w-4 h-4"></i>
+</a>
+<a href="#" class="p-2 rounded-lg border border-border hover:text-white hover:border-zinc-600 transition-colors" aria-label="Instagram">
+<i data-lucide="instagram" class="w-4 h-4"></i>
+</a>
+<a href="#" class="p-2 rounded-lg border border-border hover:text-white hover:border-zinc-600 transition-colors" aria-label="X / Twitter">
+<i data-lucide="twitter" class="w-4 h-4"></i>
+</a>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
+<p>
+&copy; <span id="year"></span> ECHTNICE STUDIO. Alle Rechte vorbehalten.
+</p>
+<div class="flex items-center gap-6">
+<a href="impressum.html" class="hover:text-white transition-colors">Impressum</a>
+<a href="datenschutz.html" class="hover:text-white transition-colors">Datenschutz</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+lucide.createIcons();
+document.getElementById('year').textContent = new Date().getFullYear();
+// Mobile Menu
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+menuBtn.addEventListener('click', () => {
+mobileMenu.classList.toggle('hidden');
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+});
+// Legal Modals
+function openModal(id) {
+closeModals();
+const modal = document.getElementById('modal-' + id);
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+document.body.style.overflow = 'hidden';
+}
+function closeModals() {
+['impressum', 'datenschutz'].forEach(id => {
+const modal = document.getElementById('modal-' + id);
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+});
+document.body.style.overflow = '';
+}
+window.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') closeModals();
+});
+</script>
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script
-async
-src="https://www.googletagmanager.com/gtag/js?id=UA-112962931-1"
-></script>
+async=""
+src="https://www.googletagmanager.com/gtag/js?id=UA-112962931-1">
+</script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag() {

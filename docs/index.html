@@ -1,346 +1,418 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de" class="scroll-smooth">
 <head>
-<title>ECHTNICE - Just Games!</title>
-<meta charset="utf-8" />
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1, shrink-to-fit=no"
-/>
-<link
-rel="stylesheet"
-href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css"
-integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb"
-crossorigin="anonymous"
-/>
-<link
-href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&amp;subset=cyrillic"
-rel="stylesheet"
-/>
-<link
-href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-rel="stylesheet"
-/>
-<link rel="stylesheet" href="style.css" />
-<link rel="apple-touch-icon" sizes="57x57" href="/img/favicon/apple-icon-57x57.png">
-<link rel="apple-touch-icon" sizes="60x60" href="/img/favicon/apple-icon-60x60.png">
-<link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-icon-76x76.png">
-<link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-icon-114x114.png">
-<link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-icon-120x120.png">
-<link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-icon-144x144.png">
-<link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-icon-152x152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-icon-180x180.png">
-<link rel="icon" type="image/png" sizes="192x192"  href="/img/favicon/android-icon-192x192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
-<link rel="manifest" href="/img/favicon/manifest.json">
-<meta name="msapplication-TileColor" content="#2164a0">
-<meta name="msapplication-TileImage" content="/img/favicon/ms-icon-144x144.png">
-<meta name="theme-color" content="#2164a0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ECHTNICE STUDIO — Product-First AI Studio</title>
+<meta name="description" content="ECHTNICE STUDIO entwickelt Software, Games, Musik, Content und digitale Produkte – mit KI als Werkzeug und dem Produkt im Fokus." />
+<!-- Fonts via CDN -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+<link rel="manifest" href="img/site.webmanifest">
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+display: ['Space Grotesk', 'sans-serif'],
+},
+colors: {
+bg: '#0A0A0A',
+surface: '#121212',
+surfaceHover: '#1A1A1A',
+border: '#242424',
+accent: '#E11D48', // Dezentes Karmesinrot als Kontrastpunkt
+}
+}
+}
+}
+</script>
+<!-- Lucide Icons via CDN -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+body {
+background-color: #0A0A0A;
+color: #F4F4F5;
+overflow-x: hidden;
+}
+.grid-pattern {
+background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size: 48px 48px;
+}
+</style>
 </head>
-<body id="home">
-<div id="header">
-<div class="container">
-<nav class="navbar navbar-expand-lg navbar-dark">
-<a class="navbar-brand" href="#" style="display: none;">
-ECHTNICE
-<img src="img/logo.png" alt="ECHTNICE LOGO" class="img-fluid navbar-logo" style="height:64px;" />
-</a>
-<button
-class="navbar-toggler"
-type="button"
-data-toggle="collapse"
-data-target="#navbarSupportedContent"
-aria-controls="navbarSupportedContent"
-aria-expanded="false"
-aria-label="Toggle navigation"
->
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="navbarSupportedContent">
-<ul class="navbar-nav ml-auto">
-<li class="nav-item">
-<a class="nav-link" href="/#home">Home</a>
-</li>
-<li class="nav-item">
-<a class="nav-link" href="/#games">Games</a>
-</li>
-<li class="nav-item">
-<a class="nav-link" href="/#team">Team</a>
-</li>
-</ul>
+<body class="antialiased selection:bg-accent selection:text-white">
+<!-- Navigation -->
+<header class="fixed top-0 inset-x-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border/60">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<!-- Brand / Logo SVG -->
+<a href="#" class="flex items-center gap-3 group">
+<img src="img/logo_64x64_white_transparent.png" class="w-9 h-9 text-white transition-transform duration-300 group-hover:scale-105"></img>
+<div class="leading-none">
+<span class="font-display font-bold text-lg tracking-[0.14em] block text-white">ECHTNICE</span>
+<span class="text-[10px] tracking-[0.32em] text-zinc-400 uppercase block mt-0.5">Studio</span>
 </div>
+</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+<a href="index.html#fokus" class="hover:text-white transition-colors">Fokus</a>
+<a href="index.html#stack" class="hover:text-white transition-colors">KI-Stack</a>
+<a href="index.html#philosophie" class="hover:text-white transition-colors">Ansatz</a>
+<a href="index.html#kontakt" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
+Projekt starten
+</a>
 </nav>
+<!-- Mobile Menu Button -->
+<button id="menu-btn" class="md:hidden p-2 text-zinc-300 hover:text-white" aria-label="Menü öffnen">
+<i data-lucide="menu" class="w-6 h-6"></i>
+</button>
+</div>
+<!-- Mobile Nav Drawer -->
+<div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-border px-6 py-6 space-y-4">
+<a href="#fokus" class="block text-base text-zinc-300 hover:text-white mobile-link">Fokus</a>
+<a href="#stack" class="block text-base text-zinc-300 hover:text-white mobile-link">KI-Stack</a>
+<a href="#philosophie" class="block text-base text-zinc-300 hover:text-white mobile-link">Ansatz</a>
+<a href="#kontakt" class="inline-block w-full text-center px-5 py-3 rounded-full bg-white text-black font-semibold mobile-link">
+Projekt starten
+</a>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-40 pb-24 md:pt-48 md:pb-36 grid-pattern border-b border-border/60">
+<div class="max-w-7xl mx-auto px-6">
+<div class="max-w-4xl">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-surface text-xs font-medium text-zinc-300 mb-8">
+<span class="w-2 h-2 rounded-full bg-accent"></span>
+Product-First AI Studio
+</div>
+<h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.05] mb-8">
+Erst das Produkt.<br />
+<span class="text-zinc-500">Dann die KI, die es möglich macht.</span>
+</h1>
+<p class="text-lg md:text-xl text-zinc-400 leading-relaxed max-w-2xl mb-10">
+Wir bauen keine KI-Gimmicks, sondern marktreife Produkte. Von Software und Games über Musik bis zu modernem Content &amp; Marketing – wir nutzen künstliche Intelligenz als präzises Werkzeug, nicht als Selbstzweck.
+</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a href="#fokus" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
+Unsere Schwerpunkte
+<i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+</a>
+<a href="#stack" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-border bg-surface text-white font-medium hover:bg-surfaceHover transition-colors">
+Womit wir arbeiten
+</a>
 </div>
 </div>
-<div class="blc_hero">
-<div class="container">
-<div class="hero">
-<h1 class="title">ECHTNICE STUDIO</h1>
-<div class="entry">
-<div class="row">
-<div class="col-md-3">
-<img src="img/echtnice_logo_white_empty_transparent.png" alt="ECHTNICE LOGO"
-class="img img-fluid"/>
 </div>
-<div class="col-md-9">
+</section>
+<!-- Themenschwerpunkte (Bento Grid) -->
+<section id="fokus" class="py-24 md:py-32 max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Disziplinen</p>
+<h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight">
+Wo wir Ideen in Produkte verwandeln
+</h2>
+</div>
+<p class="text-zinc-400 max-w-md text-sm md:text-base">
+Sieben Bereiche, ein Prinzip: Schnelle Prototypen, kompromisslose Qualität und ein klares Nutzungserlebnis.
+</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+<!-- 1. Produkte (Featured / Breit) -->
+<div class="lg:col-span-2 p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+<div class="flex items-start justify-between mb-10">
+<div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+<i data-lucide="box" class="w-6 h-6"></i>
+</div>
+<span class="text-xs font-mono text-zinc-600">01</span>
+</div>
+<div>
+<h3 class="font-display text-2xl font-bold text-white mb-3">Digitale Produkte</h3>
+<p class="text-zinc-400 leading-relaxed max-w-xl">
+Von der ersten Skizze bis zum Launch: Wir entwickeln eigenständige Apps, Tools und Plattformen, die echte Probleme lösen und sich ohne Erklärvideo intuitiv anfühlen.
+</p>
+</div>
+</div>
+<!-- 2. Software -->
+<div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+<div class="flex items-start justify-between mb-10">
+<div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+<i data-lucide="code-2" class="w-6 h-6"></i>
+</div>
+<span class="text-xs font-mono text-zinc-600">02</span>
+</div>
+<div>
+<h3 class="font-display text-xl font-bold text-white mb-2">Software</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Schlanke Web-Apps, Automatisierungen und maßgeschneiderte API-Workflows – schnell gebaut und sauber skalierbar.
+</p>
+</div>
+</div>
+<!-- 3. Games -->
+<div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+<div class="flex items-start justify-between mb-10">
+<div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+<i data-lucide="gamepad-2" class="w-6 h-6"></i>
+</div>
+<span class="text-xs font-mono text-zinc-600">03</span>
+</div>
+<div>
+<h3 class="font-display text-xl font-bold text-white mb-2">Games</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Interaktive Konzepte, Spielmechaniken und Prototypen – von knackigen Casual-Games bis zu experimentellen Welten.
+</p>
+</div>
+</div>
+<!-- 4. Unterhaltung -->
+<div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+<div class="flex items-start justify-between mb-10">
+<div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+<i data-lucide="clapperboard" class="w-6 h-6"></i>
+</div>
+<span class="text-xs font-mono text-zinc-600">04</span>
+</div>
+<div>
+<h3 class="font-display text-xl font-bold text-white mb-2">Unterhaltung</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Formate mit Charakter, Satire und starkem Timing. KI-gestützte Videos und Storytelling, die hängen bleiben.
+</p>
+</div>
+</div>
+<!-- 5. Musik -->
+<div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+<div class="flex items-start justify-between mb-10">
+<div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+<i data-lucide="audio-waveform" class="w-6 h-6"></i>
+</div>
+<span class="text-xs font-mono text-zinc-600">05</span>
+</div>
+<div>
+<h3 class="font-display text-xl font-bold text-white mb-2">Musik &amp; Audio</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Eigene Releases, Soundtracks und Sound-Branding – von modernen Beats über Rock bis zu atmosphärischen Scores.
+</p>
+</div>
+</div>
+<!-- 6. Content -->
+<div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+<div class="flex items-start justify-between mb-10">
+<div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+<i data-lucide="layers" class="w-6 h-6"></i>
+</div>
+<span class="text-xs font-mono text-zinc-600">06</span>
+</div>
+<div>
+<h3 class="font-display text-xl font-bold text-white mb-2">Content</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Visuelle Identitäten, Thumbnails, Short-Form-Assets und redaktionelle Systeme für Kanäle, die wachsen sollen.
+</p>
+</div>
+</div>
+<!-- 7. Marketing -->
+<div class="lg:col-span-2 p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+<div class="flex items-start justify-between mb-10">
+<div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+<i data-lucide="trending-up" class="w-6 h-6"></i>
+</div>
+<span class="text-xs font-mono text-zinc-600">07</span>
+</div>
+<div>
+<h3 class="font-display text-2xl font-bold text-white mb-3">Marketing &amp; Distribution</h3>
+<p class="text-zinc-400 leading-relaxed max-w-xl">
+Ein starkes Produkt braucht Reichweite. Wir verknüpfen Kampagnen, Performance-Denken und organisches Wachstum direkt mit dem Produktkern.
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- KI Stack / Tools Section -->
+<section id="stack" class="py-24 border-y border-border/60 bg-surface/40">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-3">Technologie &amp; Werkzeuge</p>
+<h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+Womit wir täglich arbeiten
+</h2>
+<p class="text-zinc-400 text-sm md:text-base">
+Wir wählen für jede Aufgabe das stärkste Modell und die zuverlässigste Cloud-Infrastruktur. Hier kannst du jederzeit echte SVG-Logos einsetzen.
+</p>
+</div>
+<!-- Platzhalter-Grid für Tool-Logos -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/claude-icon.svg" class="w-10 h-10"></img>
+<span class="text-sm font-medium tracking-wide">Anthropic - Claude AI</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/grok-icon.svg" class="w-10 h-10"></img>
+<span class="text-sm font-medium tracking-wide">xAI - Grok</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/gemini-icon.svg" class="w-10 h-10"></img>
+<span class="text-sm font-medium tracking-wide">Google - Gemini</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/chatgpt-icon.svg" class="w-10 h-10"></img>
+<span class="text-sm font-medium tracking-wide">OpenAI - ChatGPT</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/copilot-icon.svg" class="w-10 h-10" ></img>
+<span class="text-sm font-medium tracking-wide">Microsoft - Copilot</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/copilot-icon.svg" class="w-10 h-10" ></img>
+<span class="text-sm font-medium tracking-wide">DeepSeek</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/metaai-icon.svg" class="w-10 h-10" ></img>
+<span class="text-sm font-medium tracking-wide">Meta - Meta AI</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/ollama-icon.svg" class="w-10 h-10" style="background-color: #c1c1c1;"></img>
+<span class="text-sm font-medium tracking-wide">Ollama</span>
+</div>
+<div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+<img src="img/github-icon.svg" class="w-10 h-10" ></img>
+<span class="text-sm font-medium tracking-wide">Github</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Philosophie / Product First -->
+<section id="philosophie" class="py-24 md:py-32 max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-5">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Prinzip</p>
+<h2 class="font-display text-3xl md:text-5xl font-bold text-white leading-tight">
+KI ist kein Produkt.<br />Das Ergebnis ist es.
+</h2>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="border-t border-border pt-6">
+<h3 class="font-display text-lg font-semibold text-white mb-2">Klarer Nutzen</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Bevor wir ein Modell anbinden, klären wir, warum jemand das Produkt wirklich nutzen, hören, spielen oder teilen sollte.
+</p>
+</div>
+<div class="border-t border-border pt-6">
+<h3 class="font-display text-lg font-semibold text-white mb-2">Tempo durch Systeme</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+KI verkürzt den Weg von der Idee zum funktionierenden Prototyp. So testen wir früher, werfen Schlechtes schneller weg und schärfen Gutes nach.
+</p>
+</div>
+<div class="border-t border-border pt-6">
+<h3 class="font-display text-lg font-semibold text-white mb-2">Handwerk &amp; Geschmack</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Automatisierung liefert Masse – die Entscheidung, was echt gut ist, trifft immer noch ein menschliches Auge und Ohr.
+</p>
+</div>
+<div class="border-t border-border pt-6">
+<h3 class="font-display text-lg font-semibold text-white mb-2">Offen für Experimente</h3>
+<p class="text-zinc-400 text-sm leading-relaxed">
+Ob Satire-Format, Indie-Software oder Musik-Release: Wir probieren neue Schnittstellen aus, solange sie echten Mehrwert liefern.
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Kontakt / CTA Section -->
+<section id="kontakt" class="py-24 max-w-7xl mx-auto px-6">
+<div class="rounded-3xl bg-surface border border-border p-10 md:p-16 text-center relative overflow-hidden">
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="font-display text-3xl md:text-5xl font-bold text-white mb-6">
+Bereit, etwas ECHTNICEs zu bauen?
+</h2>
+<p class="text-zinc-400 text-base md:text-lg mb-8">
+Egal ob gemeinsame Produktidee, Software-Projekt, Content-Format oder Kooperation – schreib uns direkt.
+</p>
+<a href="mailto:info@echtnice.com" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
+<i data-lucide="mail" class="w-4 h-4"></i>
+info@echtnice.com
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-border bg-bg">
+<div class="max-w-7xl mx-auto px-6 py-16">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-12 border-b border-border/60">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<img src="img/logo_64x64_white_transparent.png" class="w-8 h-8 text-white"></img>
+<span class="font-display font-bold tracking-[0.14em] text-white">ECHTNICE STUDIO</span>
+</div>
+<!-- Social Links Platzhalter -->
+<div class="flex items-center gap-4 text-zinc-400">
+<a href="#" class="p-2 rounded-lg border border-border hover:text-white hover:border-zinc-600 transition-colors" aria-label="YouTube">
+<i data-lucide="youtube" class="w-4 h-4"></i>
+</a>
+<a href="#" class="p-2 rounded-lg border border-border hover:text-white hover:border-zinc-600 transition-colors" aria-label="Instagram">
+<i data-lucide="instagram" class="w-4 h-4"></i>
+</a>
+<a href="#" class="p-2 rounded-lg border border-border hover:text-white hover:border-zinc-600 transition-colors" aria-label="X / Twitter">
+<i data-lucide="twitter" class="w-4 h-4"></i>
+</a>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
 <p>
-ECHTNICE is a game studio based in Dortmund, Germany. ECHTNICE was founded in early 2018 by
-Paul Mizel and Fabian Raetz. We create different games and attach great importance to the
-best gaming experience, whether for PC or smartphone.
-<br/><br/>
-With the flexibility and willingness to adapt to the market, you never know what the next
-ECHTNICE game could be - but you can be sure that it will blow your mind. Because at
-ECHTNICE we breathe games.
-<br/><br/>
-They are now working hard to grow ECHTNICE Studios into an established games company.
+&copy; <span id="year"></span> ECHTNICE STUDIO. Alle Rechte vorbehalten.
 </p>
+<div class="flex items-center gap-6">
+<a href="impressum.html" class="hover:text-white transition-colors">Impressum</a>
+<a href="datenschutz.html" class="hover:text-white transition-colors">Datenschutz</a>
 </div>
 </div>
-</div>
-<div class="row call-to-action hidden">
-<a href="#" class="btn btn-primary">Get Started</a>
-<a href="#" class="btn btn-default">Request a demo</a>
-</div>
-</div>
-</div>
-</div>
-
-<div class="blc_why" id="games">
-<div class="container">
-<div class="heading">
-<div class="title">Games</div>
-</div>
-<div class="row">
-<div class="col-md-12">
-<div class="card-deck">
-<div class="card">
-<img class="card-img-top" src="img/games/parkour_towers.jpg" alt="Parkour Towers Cover">
-<div class="card-body">
-<h5 class="card-title">Parkour Towers</h5>
-<h6 class="card-subtitle mb-2 text-muted">In development</h6>
-<div class="row">
-<div class="col-sm-8">
-<p class="card-text">
-<br />
-Parkour Towers is a game dedicated to the sport of parkour and is a competitive multiplayer
-Action jump ‘n‘ run game with fun racer elements. The player takes on the role of a parkour runner
-(also called Traceur) and competes in multiplayer mode with up to 10 other players.
-</p>
-</div>
-<div class="col-sm-4">
-<div class="d-flex justify-content-center">
-<img class="img-fluid" src="img/logo_bmvi.jpg" alt="Supported by: Federal Ministry of Transport and Digital Infrastructure on the basis of a decision by the German Bundestag">
-</div>
-</div>
-</div>
-</div>
-<div class="card-footer">
-<span class="badge badge-info">Parkour</span>
-<span class="badge badge-info">Multiplayer</span>
-<span class="badge badge-info">3D</span>
-<span class="badge badge-info">Indie</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-md-12">
-<div class="card-deck">
-<div class="card">
-<div class="card-img-top embed-responsive embed-responsive-16by9">
-<iframe class="embed-responsive-item" src="https://www.youtube.com/embed/kwUgvW8XBFc" frameborder="0"
-allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-allowfullscreen></iframe>
-</div>
-<!--                        <img class="card-img-top" src="img/games/spacen.jpg" alt="Card image cap">-->
-<div class="card-body">
-<h5 class="card-title">Spacen - The Beginning</h5>
-<h6 class="card-subtitle mb-2 text-muted"></h6>
-<p class="card-text">
-<br />
-As Gary Rogers, the player battles through hordes of enemy spaceships
-in 5 missions, evading projectiles, asteroids and defeating powerful bosses. Garry
-collects debris from destroyed enemies and uses them on the home base for ship and
-weapon upgrades.
-</p>
-<div class="d-flex justify-content-center">
-<iframe src="https://store.steampowered.com/widget/1265810/" frameborder="0" width="646"
-height="190"></iframe>
-</div>
-</div>
-<div class="card-footer">
-<span class="badge badge-info">Space</span>
-<span class="badge badge-info">Shooter</span>
-<span class="badge badge-info">Bullet-Hell</span>
-<span class="badge badge-info">Difficult</span>
-<span class="badge badge-info">RPG</span>
-<span class="badge badge-info">3D</span>
-<span class="badge badge-info">Indie</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="col-md-12">
-<div class="card-deck">
-<div class="card">
-<img class="card-img-top" src="img/games/jumping_animals.jpg" alt="Card image cap">
-<div class="card-body">
-<h5 class="card-title">Jumping Animals</h5>
-<h6 class="card-subtitle mb-2 text-muted">comming soon</h6>
-<p class="card-text">
-<br />
-A doodle jump clone for mobile devices. Jump through a 2D world to the highest platforms
-and collect as many stars as possible. </p>
-<a href="#" class="btn btn-primary hidden">Go somewhere</a>
-</div>
-<div class="card-footer">
-<span class="badge badge-info">Mobile</span>
-<span class="badge badge-info">Jumper</span>
-<span class="badge badge-info">Casual</span>
-<span class="badge badge-info">Android</span>
-<span class="badge badge-info">Power-Ups</span>
-<span class="badge badge-info">2D</span>
-<span class="badge badge-info">Indie</span>
-</div>
-</div>
-<div class="card">
-<img class="card-img-top" src="img/games/animal_wars.jpg" alt="Card image cap">
-<div class="card-body">
-<h5 class="card-title">Animal Wars</h5>
-<h6 class="card-subtitle mb-2 text-muted">planned</h6>
-<p class="card-text">
-<br />
-Animal Wars is a fast, 3D, top-down, action shooter in which the player slips into the
-role of an apparently harmless animal, but he has it as big as a fist behind the ears
-and teaches the
-villains to fear.
-</p>
-<a href="#" class="btn btn-primary hidden">Go somewhere</a>
-</div>
-<div class="card-footer">
-<span class="badge badge-info">Fast-Paced</span>
-<span class="badge badge-info">Action</span>
-<span class="badge badge-info">Tactical</span>
-<span class="badge badge-info">Top-Down</span>
-<span class="badge badge-info">Twin Stick Shooter</span>
-<span class="badge badge-info">Difficult</span>
-<span class="badge badge-info">3D</span>
-<span class="badge badge-info">Indie</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="blc_team" id="team">
-<div class="container">
-<div class="heading">
-<div class="title" style="line-height: 1.2em">We work with state-of-the-art technologies and standard frameworks to achieve the best results.</div>
-<div class="sub justify">
-</div>
-</div>
-<div class="row">
-<div class="col-md-12">&nbsp;</div>
-</div>
-</div>
-</div>
-<div class="blc_why" id="service">
-<div class="container">
-<div class="heading">
-<div class="title">Follow us</div>
-<div class="sub justify">
-<div class="social">
-<a href="https://twitter.com/ECHTNICE" target="_blank" rel="noopener" alt="twitter">
-<i class="fa fa-twitter"></i>
-</a>
-<a href="https://fb.me/ECHTNICE" target="_blank" rel="noopener" alt="facebook">
-<i class="fa fa-facebook"></i>
-</a>
-<a href="https://www.instagram.com/echtnice_official/" target="_blank" rel="noopener" alt="instagram">
-<i class="fa fa-instagram"></i>
-</a>
-<a href="https://www.youtube.com/channel/UCRIEYIrIfjamNUqtwztuUHw?view_as=subscriber" target="_blank" rel="noopener" alt="youtube">
-<i class="fa fa-youtube"></i>
-</a>
-<a href="https://www.github.com/ECHTNICE" target="_blank" rel="noopener" alt="github">
-<i class="fa fa-github"></i>
-</a>
-<br><br><br>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<div class="blc_footer">
-<div class="container">
-<div class="row">
-<div class="col-md-12">
-<div class="title">Impressum</div>
-<div class="row">
-<div class="col-md-3">
-<address>
-<strong>ECHTNICE GmbH</strong><br />
-Elverdinckweg 14 <br />
-44309 Dortmund<br />
-</address>
-<address>
-<strong>Geschäftsführer</strong><br>
-Paul Mizel
-</address>
-</div>
-<div class="col-md-4">
-<address>
-<strong>Handelsregistereintrag</strong><br />
-Amtsgericht Dortmund, HRB 29785<br />
-USt-IdNr: DE316519101<br /><br>
-<strong>Inhaltlich Verantw. gem. § 55 II RStV</strong>
-<br/>
-Paul Mizel (Anschrift s.o.)<br />
-E-Mail: info(at)echtnice.de<br />
-</address>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<footer id="footer">
-<div class="copyright">
-&copy; 2018-2021 ECHTNICE GmbH — Made with
-<i class="fa fa-heart red"></i>
-in Dortmund
 </div>
 </footer>
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script
-src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-crossorigin="anonymous"
-></script>
-<script
-src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js"
-integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh"
-crossorigin="anonymous"
-></script>
-<script
-src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js"
-integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ"
-crossorigin="anonymous"
-></script>
+<!-- Scripts -->
+<script>
+lucide.createIcons();
+document.getElementById('year').textContent = new Date().getFullYear();
+// Mobile Menu
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+menuBtn.addEventListener('click', () => {
+mobileMenu.classList.toggle('hidden');
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+});
+// Legal Modals
+function openModal(id) {
+closeModals();
+const modal = document.getElementById('modal-' + id);
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+document.body.style.overflow = 'hidden';
+}
+function closeModals() {
+['impressum', 'datenschutz'].forEach(id => {
+const modal = document.getElementById('modal-' + id);
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+});
+document.body.style.overflow = '';
+}
+window.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') closeModals();
+});
+</script>
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script
-async
-src="https://www.googletagmanager.com/gtag/js?id=UA-112962931-1"
-></script>
+async=""
+src="https://www.googletagmanager.com/gtag/js?id=UA-112962931-1">
+</script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag() {

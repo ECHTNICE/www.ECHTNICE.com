@@ -1,10 +1,270 @@
-<%- partial("shared/hero") %> 
-<%- 
-//partial("shared/about") 
-%>
-<%- partial("shared/games") %>
-<%- partial("shared/temp") %>
-<%- partial("shared/key") %>
-<%- 
-//partial("shared/why") 
-%>
+  <main>
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-24 md:pt-48 md:pb-36 grid-pattern border-b border-border/60">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-surface text-xs font-medium text-zinc-300 mb-8">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            Product-First AI Studio
+          </div>
+          <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.05] mb-8">
+            Erst das Produkt.<br />
+            <span class="text-zinc-500">Dann die KI, die es möglich macht.</span>
+          </h1>
+          <p class="text-lg md:text-xl text-zinc-400 leading-relaxed max-w-2xl mb-10">
+            Wir bauen keine KI-Gimmicks, sondern marktreife Produkte. Von Software und Games über Musik bis zu modernem Content &amp; Marketing – wir nutzen künstliche Intelligenz als präzises Werkzeug, nicht als Selbstzweck.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#fokus" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
+              Unsere Schwerpunkte
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#stack" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-border bg-surface text-white font-medium hover:bg-surfaceHover transition-colors">
+              Womit wir arbeiten
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themenschwerpunkte (Bento Grid) -->
+    <section id="fokus" class="py-24 md:py-32 max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Disziplinen</p>
+          <h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight">
+            Wo wir Ideen in Produkte verwandeln
+          </h2>
+        </div>
+        <p class="text-zinc-400 max-w-md text-sm md:text-base">
+          Sieben Bereiche, ein Prinzip: Schnelle Prototypen, kompromisslose Qualität und ein klares Nutzungserlebnis.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1. Produkte (Featured / Breit) -->
+        <div class="lg:col-span-2 p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+          <div class="flex items-start justify-between mb-10">
+            <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+              <i data-lucide="box" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-mono text-zinc-600">01</span>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white mb-3">Digitale Produkte</h3>
+            <p class="text-zinc-400 leading-relaxed max-w-xl">
+              Von der ersten Skizze bis zum Launch: Wir entwickeln eigenständige Apps, Tools und Plattformen, die echte Probleme lösen und sich ohne Erklärvideo intuitiv anfühlen.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Software -->
+        <div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+          <div class="flex items-start justify-between mb-10">
+            <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+              <i data-lucide="code-2" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-mono text-zinc-600">02</span>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Software</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Schlanke Web-Apps, Automatisierungen und maßgeschneiderte API-Workflows – schnell gebaut und sauber skalierbar.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Games -->
+        <div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+          <div class="flex items-start justify-between mb-10">
+            <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+              <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-mono text-zinc-600">03</span>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Games</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Interaktive Konzepte, Spielmechaniken und Prototypen – von knackigen Casual-Games bis zu experimentellen Welten.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Unterhaltung -->
+        <div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+          <div class="flex items-start justify-between mb-10">
+            <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+              <i data-lucide="clapperboard" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-mono text-zinc-600">04</span>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Unterhaltung</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Formate mit Charakter, Satire und starkem Timing. KI-gestützte Videos und Storytelling, die hängen bleiben.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Musik -->
+        <div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+          <div class="flex items-start justify-between mb-10">
+            <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+              <i data-lucide="audio-waveform" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-mono text-zinc-600">05</span>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Musik &amp; Audio</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Eigene Releases, Soundtracks und Sound-Branding – von modernen Beats über Rock bis zu atmosphärischen Scores.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6. Content -->
+        <div class="p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+          <div class="flex items-start justify-between mb-10">
+            <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-mono text-zinc-600">06</span>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Content</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Visuelle Identitäten, Thumbnails, Short-Form-Assets und redaktionelle Systeme für Kanäle, die wachsen sollen.
+            </p>
+          </div>
+        </div>
+
+        <!-- 7. Marketing -->
+        <div class="lg:col-span-2 p-8 rounded-2xl bg-surface border border-border hover:border-zinc-700 transition-colors flex flex-col justify-between group">
+          <div class="flex items-start justify-between mb-10">
+            <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-border flex items-center justify-center text-white group-hover:border-accent/60 transition-colors">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-mono text-zinc-600">07</span>
+          </div>
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white mb-3">Marketing &amp; Distribution</h3>
+            <p class="text-zinc-400 leading-relaxed max-w-xl">
+              Ein starkes Produkt braucht Reichweite. Wir verknüpfen Kampagnen, Performance-Denken und organisches Wachstum direkt mit dem Produktkern.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KI Stack / Tools Section -->
+    <section id="stack" class="py-24 border-y border-border/60 bg-surface/40">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-3">Technologie &amp; Werkzeuge</p>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+            Womit wir täglich arbeiten
+          </h2>
+          <p class="text-zinc-400 text-sm md:text-base">
+            Wir wählen für jede Aufgabe das stärkste Modell und die zuverlässigste Cloud-Infrastruktur. Hier kannst du jederzeit echte SVG-Logos einsetzen.
+          </p>
+        </div>
+
+        <!-- Platzhalter-Grid für Tool-Logos -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/claude-icon.svg" class="w-10 h-10"></img>
+            <span class="text-sm font-medium tracking-wide">Anthropic - Claude AI</span>
+          </div>
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">            
+            <img src="img/grok-icon.svg" class="w-10 h-10"></img>
+            <span class="text-sm font-medium tracking-wide">xAI - Grok</span>
+          </div>
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/gemini-icon.svg" class="w-10 h-10"></img>
+            <span class="text-sm font-medium tracking-wide">Google - Gemini</span>
+          </div>
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/chatgpt-icon.svg" class="w-10 h-10"></img>
+            <span class="text-sm font-medium tracking-wide">OpenAI - ChatGPT</span>
+          </div>
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/copilot-icon.svg" class="w-10 h-10" ></img>
+            <span class="text-sm font-medium tracking-wide">Microsoft - Copilot</span>
+          </div>          
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/copilot-icon.svg" class="w-10 h-10" ></img>
+            <span class="text-sm font-medium tracking-wide">DeepSeek</span>
+          </div>
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/metaai-icon.svg" class="w-10 h-10" ></img>
+            <span class="text-sm font-medium tracking-wide">Meta - Meta AI</span>
+          </div>
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/ollama-icon.svg" class="w-10 h-10" style="background-color: #c1c1c1;"></img>
+            <span class="text-sm font-medium tracking-wide">Ollama</span>
+          </div>
+          <div class="p-6 rounded-xl bg-surface border border-border flex flex-col items-center justify-center gap-3 text-zinc-400 hover:text-white hover:border-zinc-600 transition-all">
+            <img src="img/github-icon.svg" class="w-10 h-10" ></img>
+            <span class="text-sm font-medium tracking-wide">Github</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophie / Product First -->
+    <section id="philosophie" class="py-24 md:py-32 max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Prinzip</p>
+          <h2 class="font-display text-3xl md:text-5xl font-bold text-white leading-tight">
+            KI ist kein Produkt.<br />Das Ergebnis ist es.
+          </h2>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div class="border-t border-border pt-6">
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Klarer Nutzen</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Bevor wir ein Modell anbinden, klären wir, warum jemand das Produkt wirklich nutzen, hören, spielen oder teilen sollte.
+            </p>
+          </div>
+          <div class="border-t border-border pt-6">
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Tempo durch Systeme</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              KI verkürzt den Weg von der Idee zum funktionierenden Prototyp. So testen wir früher, werfen Schlechtes schneller weg und schärfen Gutes nach.
+            </p>
+          </div>
+          <div class="border-t border-border pt-6">
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Handwerk &amp; Geschmack</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Automatisierung liefert Masse – die Entscheidung, was echt gut ist, trifft immer noch ein menschliches Auge und Ohr.
+            </p>
+          </div>
+          <div class="border-t border-border pt-6">
+            <h3 class="font-display text-lg font-semibold text-white mb-2">Offen für Experimente</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Ob Satire-Format, Indie-Software oder Musik-Release: Wir probieren neue Schnittstellen aus, solange sie echten Mehrwert liefern.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt / CTA Section -->
+    <section id="kontakt" class="py-24 max-w-7xl mx-auto px-6">
+      <div class="rounded-3xl bg-surface border border-border p-10 md:p-16 text-center relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl mx-auto">
+          <h2 class="font-display text-3xl md:text-5xl font-bold text-white mb-6">
+            Bereit, etwas ECHTNICEs zu bauen?
+          </h2>
+          <p class="text-zinc-400 text-base md:text-lg mb-8">
+            Egal ob gemeinsame Produktidee, Software-Projekt, Content-Format oder Kooperation – schreib uns direkt.
+          </p>
+          <a href="mailto:info@echtnice.com" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            info@echtnice.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
